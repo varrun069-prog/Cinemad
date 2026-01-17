@@ -1,22 +1,15 @@
-import { headers } from "next/headers";
+// lib/tmdb.ts
+const API_BASE = "https://api.themoviedb.org/3";
 
 export async function fetchTMDB(endpoint: string) {
-  const headersList = await headers();
-  const host = headersList.get("host");
+  const url = `${API_BASE}${endpoint}?api_key=${process.env.TMDB_API_KEY}`;
 
-  if (!host) {
-    throw new Error("Host not found");
-  }
-
-  const protocol =
-    process.env.NODE_ENV === "development" ? "http" : "https";
-
-  const url = `${protocol}://${host}/api/tmdb?endpoint=${endpoint}`;
-
-  const res = await fetch(url, { cache: "no-store" });
+  const res = await fetch(url, {
+    cache: "no-store",
+  });
 
   if (!res.ok) {
-    throw new Error("Proxy TMDB fetch failed");
+    throw new Error("TMDB fetch failed");
   }
 
   return res.json();
