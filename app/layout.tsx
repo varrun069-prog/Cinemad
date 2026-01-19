@@ -1,9 +1,8 @@
-// app/layout.tsx
 import "./globals.css";
 
 export const metadata = {
   title: "Cinemad",
-  description: "Movie discovery app",
+  description: "Your Movie Universe",
 };
 
 export default function RootLayout({
@@ -13,9 +12,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-black text-white">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

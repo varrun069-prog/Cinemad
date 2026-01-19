@@ -1,14 +1,17 @@
-// app/page.tsx
-import MovieRow from "@/components/MovieRow";
-import { fetchTMDB } from "@/lib/tmdb";
+import Intro from "@/components/Intro";
+import MovieGrid from "@/components/MovieGrid";
 
-export default async function Home() {
-  const data = await fetchTMDB("/trending/movie/week");
-
+export default function Home() {
   return (
-    <main className="p-6">
-      <h1 className="text-3xl font-bold mb-6">Trending Movies</h1>
-      <MovieRow movies={data.results} />
-    </main>
+    <>
+      <Intro />
+
+      <main style={{ padding: "40px" }}>
+        <h2 style={{ marginBottom: "20px" }}>
+          Picks From The God
+        </h2>
+        <MovieGrid />
+      </main>
+    </>
   );
 }
