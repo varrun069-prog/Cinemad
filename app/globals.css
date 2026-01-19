@@ -1,16 +1,132 @@
+/* ===============================
+   CINEMAD – GLOBAL CSS (NO TAILWIND)
+   =============================== */
+
+/* RESET */
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+html,
 body {
-  margin: 0;
-  background: radial-gradient(circle at top, #0a0f1f, #000);
-  color: #e5e7eb;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  width: 100%;
+  height: 100%;
+  background-color: #0b0f1a; /* cinematic dark */
+  color: #ffffff;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
   overflow-x: hidden;
 }
 
+/* LINKS */
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* HEADINGS */
+h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+/* LAYOUT */
+main {
+  min-height: 100vh;
+  padding: 40px;
+}
+
+/* HERO */
+.hero {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  background: radial-gradient(
+    circle at top,
+    rgba(90, 120, 255, 0.15),
+    transparent 60%
+  );
+}
+
+.hero p {
+  max-width: 600px;
+  color: #b5b5c7;
+  font-size: 1.1rem;
+}
+
+/* BUTTONS */
+.button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #5f7cff, #9b5cff);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(120, 120, 255, 0.4);
+}
+
+/* MOVIE GRID */
+.movie-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+/* MOVIE CARD */
+.movie-card {
+  background-color: #11162a;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.movie-card h3 {
+  padding: 12px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  main {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero {
+    min-height: 60vh;
+  }
 }
