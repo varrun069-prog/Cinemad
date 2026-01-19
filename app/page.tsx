@@ -1,26 +1,15 @@
-import Intro from "@/components/Intro";
-import Hero from "@/components/Hero";
-import MovieGrid from "@/components/MovieGrid";
-
 export default function Home() {
   return (
-    <>
-      <Intro />
-      <Hero />
-
-      <main style={{ padding: "40px" }}>
-        <h2
-          style={{
-            marginBottom: "20px",
-            fontSize: "22px",
-            letterSpacing: "1px",
-          }}
-        >
-          Picks From The God
-        </h2>
-
-        <MovieGrid />
-      </main>
-    </>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#000",
+        color: "#fff",
+        padding: "40px",
+      }}
+    >
+      <h1 style={{ fontSize: "40px" }}>CINEMAD TEST</h1>
+      <p>If you can see this, routing + deploy is working.</p>
+    </main>
   );
 }
